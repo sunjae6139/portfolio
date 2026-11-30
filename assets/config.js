@@ -10,8 +10,8 @@ window.SITE = {
   supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5naGd3bGZ1eHhxcnF5Z2Npbmd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA0MTA2OTksImV4cCI6MjA4NTk4NjY5OX0.vrDnlhFjkGly9uvZcYYzxCcG0NHN1Zyr2Zthin9yB7c",
 
   // 구글 애드센스 — 승인받으면 "ca-pub-..." 값을 넣으세요. 비어 있으면 광고 자리만 표시됩니다.
-  adsenseClient: "",
-  adsenseSlot: "",
+  adsenseClient: "ca-pub-3738597792586528",
+  adsenseSlot: "8820139115",
 
   // 블로그 카테고리
   categories: {

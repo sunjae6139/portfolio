@@ -56,8 +56,16 @@
   }
 
   // 광고 자리: 애드센스 ID가 있으면 실제 광고, 없으면 자리 표시
-  let adsLoaded = false;
+  function ensureAdScript() {
+    if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${S.adsenseClient}`;
+    document.head.appendChild(s);
+  }
   function renderAds() {
+    if (S.adsenseClient) ensureAdScript();
     document.querySelectorAll(".ad-slot").forEach((slot) => {
       if (slot.dataset.done) return;
       slot.dataset.done = "1";
@@ -66,17 +74,10 @@
         slot.textContent = "ADVERTISEMENT";
         return;
       }
-      if (!adsLoaded) {
-        const s = document.createElement("script");
-        s.async = true;
-        s.crossOrigin = "anonymous";
-        s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${S.adsenseClient}`;
-        document.head.appendChild(s);
-        adsLoaded = true;
-      }
+      if (!S.adsenseSlot) { slot.remove(); return; } // 자동 광고만 사용
       slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(S.adsenseClient)}"
-        ${S.adsenseSlot ? `data-ad-slot="${esc(S.adsenseSlot)}"` : ""} data-ad-format="auto" data-full-width-responsive="true"></ins>`;
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+        data-ad-slot="${esc(S.adsenseSlot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     });
   }
 
