@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>윤선재의 포트폴리오</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="wrap">
+    <article class="article" id="article">
+      <div class="article-head"><div class="skeleton" style="height:120px"></div></div>
+    </article>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    const { sb, esc, md, fmtDate, param, renderHeader, renderFooter, renderAds } = App;
+    renderFooter();
+
+    (async () => {
+      const el = document.getElementById("article");
+      const { data: p } = await sb.from("posts").select("*").eq("id", param("id")).maybeSingle();
+      if (!p) {
+        renderHeader("");
+        el.innerHTML = `<div class="article-head"><h1>글을 찾을 수 없습니다</h1><a class="btn ghost" href="index.html">홈으로</a></div>`;
+        return;
+      }
+      const c = SITE.categories[p.category] || {};
+      renderHeader(p.category);
+      document.title = `${p.title} | ${SITE.title}`;
+      const meta = document.createElement("meta");
+      meta.name = "description"; meta.content = p.summary || "";
+      document.head.appendChild(meta);
+
+      el.innerHTML = `
+        <header class="article-head">
+          <a class="muted" href="blog.html?c=${esc(p.category)}">${c.icon || ""} ${esc(c.name || "")}</a>
+          <h1>${esc(p.title)}</h1>
+          <div class="muted">${fmtDate(p.created_at)}${p.published ? "" : " · 비공개 글"}</div>
+        </header>
+        ${c.coupang ? `<div class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>` : ""}
+        <div class="ad-slot"></div>
+        <div class="prose">${md(p.body)}</div>
+        <div class="ad-slot"></div>
+        <a class="btn ghost" href="blog.html?c=${esc(p.category)}">← 목록으로</a>`;
+      el.querySelectorAll(".prose a[href^='http']").forEach(a => { a.target = "_blank"; a.rel = "noopener sponsored"; });
+      renderAds();
+    })();
+  </script>
+</body>
+</html>

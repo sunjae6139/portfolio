@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>글 관리 | 윤선재의 포트폴리오</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="wrap">
+    <div class="page-head row" style="justify-content:space-between">
+      <div>
+        <h1 style="margin:0">글 관리</h1>
+        <p id="who"></p>
+      </div>
+      <div class="row">
+        <button class="btn ghost small" id="new">+ 새 글</button>
+        <button class="btn ghost small" id="logout">로그아웃</button>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <aside>
+        <div class="admin-list" id="list"></div>
+      </aside>
+
+      <section>
+        <form id="form" class="card" style="padding:24px">
+          <div class="row">
+            <div class="field">
+              <label for="category">카테고리</label>
+              <select class="input" id="category"></select>
+            </div>
+            <label class="check"><input type="checkbox" id="published" checked> 공개</label>
+          </div>
+          <div class="field">
+            <label for="title">제목</label>
+            <input class="input" id="title" required>
+          </div>
+          <div class="field">
+            <label for="summary">한 줄 요약 (목록과 검색 결과에 보임)</label>
+            <input class="input" id="summary">
+          </div>
+          <div class="field">
+            <label for="body">본문 — <span class="muted">## 소제목, **굵게**, - 목록, [링크글자](주소) 형식 사용 가능</span></label>
+            <textarea class="input" id="body"></textarea>
+          </div>
+          <div class="row" style="justify-content:space-between">
+            <div class="row">
+              <button class="btn" id="save">저장</button>
+              <a class="btn ghost" id="view" target="_blank" style="display:none">글 보기</a>
+            </div>
+            <button type="button" class="btn danger small" id="del" style="display:none">삭제</button>
+          </div>
+          <div class="msg" id="msg"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    const { sb, esc, fmtDate, renderHeader, renderFooter } = App;
+    renderHeader("admin");
+    renderFooter();
+
+    const $ = (id) => document.getElementById(id);
+    let posts = [];
+    let current = null;
+
+    $("category").innerHTML = Object.entries(SITE.categories)
+      .map(([k, c]) => `<option value="${k}">${c.icon} ${esc(c.name)}</option>`).join("");
+
+    function fill(p) {
+      current = p ? p.id : null;
+      $("category").value = p?.category || "career";
+      $("title").value = p?.title || "";
+      $("summary").value = p?.summary || "";
+      $("body").value = p?.body || "";
+      $("published").checked = p ? p.published : true;
+      $("del").style.display = p ? "" : "none";
+      $("view").style.display = p ? "" : "none";
+      if (p) $("view").href = `post.html?id=${p.id}`;
+      $("msg").textContent = p ? "" : "새 글을 작성 중입니다.";
+      renderList();
+    }
+
+    function renderList() {
+      $("list").innerHTML = posts.length ? posts.map(p => `
+        <button data-id="${p.id}" class="${p.id === current ? "active" : ""}">
+          <small>${SITE.categories[p.category]?.icon || ""} ${fmtDate(p.created_at)}${p.published ? "" : " · 비공개"}</small>
+          ${esc(p.title)}
+        </button>`).join("") : `<div class="empty">글이 없습니다.</div>`;
+    }
+
+    async function load() {
+      const { data, error } = await sb.from("posts").select("*").order("created_at", { ascending: false });
+      if (error) { $("msg").textContent = "글 목록을 불러오지 못했습니다."; return; }
+      posts = data;
+      renderList();
+    }
+
+    $("list").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-id]");
+      if (b) fill(posts.find(p => p.id === b.dataset.id));
+    });
+    $("new").onclick = () => fill(null);
+    $("logout").onclick = async () => { await sb.auth.signOut(); location.replace("index.html"); };
+
+    $("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const row = {
+        category: $("category").value,
+        title: $("title").value.trim(),
+        summary: $("summary").value.trim(),
+        body: $("body").value,
+        published: $("published").checked,
+      };
+      $("save").disabled = true; $("msg").textContent = "저장 중…";
+      const q = current
+        ? sb.from("posts").update(row).eq("id", current).select().single()
+        : sb.from("posts").insert(row).select().single();
+      const { data, error } = await q;
+      $("save").disabled = false;
+      if (error) { $("msg").textContent = "저장하지 못했습니다: " + error.message; return; }
+      await load();
+      fill(data);
+      $("msg").textContent = "저장했습니다.";
+    });
+
+    $("del").onclick = async () => {
+      if (!current || !confirm("이 글을 삭제할까요? 되돌릴 수 없습니다.")) return;
+      const { error } = await sb.from("posts").delete().eq("id", current);
+      if (error) { $("msg").textContent = "삭제하지 못했습니다: " + error.message; return; }
+      await load();
+      fill(null);
+      $("msg").textContent = "삭제했습니다.";
+    };
+
+    (async () => {
+      const { data } = await sb.auth.getSession();
+      if (!data.session) { location.replace("login.html"); return; }
+      const { data: isAdmin } = await sb.rpc("is_admin");
+      $("who").className = "muted";
+      $("who").textContent = isAdmin ? `${data.session.user.email} 으로 로그인됨`
+        : "로그인은 되었지만 관리자 권한이 없는 계정입니다. 글을 저장할 수 없습니다.";
+      await load();
+      fill(null);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>블로그 | 윤선재의 포트폴리오</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="wrap">
+    <section class="page-head" id="head"></section>
+    <div class="ad-slot"></div>
+    <section style="padding-bottom:40px">
+      <div class="post-list" id="list">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+    <div class="ad-slot"></div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    const { sb, esc, param, renderHeader, renderFooter, renderAds, postItem } = App;
+    const key = param("c");
+    const cat = SITE.categories[key];
+    if (!cat) location.replace("index.html");
+
+    renderHeader(key);
+    renderFooter();
+    renderAds();
+    document.title = `${cat.name} | ${SITE.title}`;
+    document.getElementById("head").innerHTML = `
+      <span class="eyebrow">${cat.icon} BLOG</span>
+      <h1>${esc(cat.name)}</h1>
+      <p>${esc(cat.desc)}</p>`;
+
+    (async () => {
+      const el = document.getElementById("list");
+      const { data, error } = await sb.from("posts")
+        .select("id,category,title,summary,created_at")
+        .eq("published", true).eq("category", key).order("created_at", { ascending: false });
+      if (error) { el.innerHTML = `<div class="empty">글을 불러오지 못했습니다.</div>`; return; }
+      el.innerHTML = data.length ? data.map(p => postItem(p, false)).join("") : `<div class="empty">아직 글이 없습니다.</div>`;
+    })();
+  </script>
+</body>
+</html>
