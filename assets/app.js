@@ -30,7 +30,7 @@
     el.innerHTML = `
       <header class="site-header">
         <div class="wrap">
-          <a class="logo" href="index.html">${esc(S.name)}<span>.portfolio</span></a>
+          <a class="logo" href="index.html"><img src="favicon.svg" alt="" width="28" height="28">${esc(S.name)}<span>.portfolio</span></a>
           <nav class="nav">${links.join("")}</nav>
         </div>
       </header>`;

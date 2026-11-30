@@ -74,7 +74,8 @@ img { max-width: 100%; display: block; }
   border-bottom: 1px solid var(--line);
 }
 .site-header .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
-.logo { font-weight: 800; font-size: 18px; letter-spacing: -0.03em; white-space: nowrap; }
+.logo { font-weight: 800; font-size: 18px; letter-spacing: -0.03em; white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; }
+.logo img { border-radius: 8px; }
 .logo span { color: var(--text-2); font-weight: 600; }
 .nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
@@ -136,6 +137,70 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 .card h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.02em; }
 .card p { margin: 0; color: var(--text-2); font-size: 15px; }
 .card .more { margin-top: auto; padding-top: 18px; font-weight: 700; font-size: 14px; }
+
+/* ---------- 전체 사이트 (트리) ---------- */
+.tree { display: flex; flex-direction: column; gap: 40px; }
+.tree-root {
+  display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px;
+  color: var(--text-2); margin-bottom: 4px;
+}
+.tree-root img { width: 26px; height: 26px; border-radius: 8px; }
+.branch { position: relative; margin-left: 12px; padding-left: 24px; border-left: 2px solid var(--line); }
+.branch > .node-title {
+  position: relative; display: flex; align-items: baseline; gap: 10px;
+  font-size: 20px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 16px;
+}
+.branch > .node-title::before {
+  content: ""; position: absolute; left: -31px; top: 50%; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--accent); transform: translateY(-50%);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.sub-branch { margin: 0 0 28px 4px; padding-left: 20px; border-left: 2px dashed var(--line); }
+.sub-branch:last-child { margin-bottom: 0; }
+.sub-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; margin: 0 0 12px; }
+.count { font-size: 12px; font-weight: 700; color: var(--text-2); background: var(--surface-2); padding: 2px 9px; border-radius: 999px; }
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .04em;
+  padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-text);
+}
+.badge.soft { background: var(--surface-2); color: var(--text-2); }
+
+.site-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.site-link {
+  display: flex; gap: 14px; align-items: flex-start; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px;
+  transition: transform .2s, box-shadow .2s;
+}
+.site-link:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.site-link .emo {
+  flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2);
+  display: grid; place-items: center; font-size: 19px;
+}
+.site-link strong { display: block; font-size: 15px; letter-spacing: -0.02em; }
+.site-link span { display: block; font-size: 13px; color: var(--text-2); line-height: 1.5; margin-top: 2px; }
+.site-link small { display: block; font-size: 12px; color: var(--text-2); margin-top: 6px; opacity: .8; }
+
+.feature {
+  display: flex; gap: 22px; align-items: center; background: var(--accent); color: var(--accent-text);
+  border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); margin-bottom: 16px;
+  transition: transform .25s, box-shadow .25s;
+}
+.feature:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.feature .emo {
+  flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+  font-size: 30px; background: color-mix(in srgb, var(--accent-text) 14%, transparent);
+}
+.feature h3 { margin: 6px 0 4px; font-size: 22px; letter-spacing: -0.03em; }
+.feature p { margin: 0; opacity: .8; font-size: 15px; }
+.feature .go { margin-left: auto; font-weight: 800; white-space: nowrap; }
+.feature .badge { background: var(--accent-text); color: var(--accent); }
+@media (max-width: 600px) {
+  .feature { flex-wrap: wrap; padding: 22px; }
+  .feature .go { margin-left: 0; }
+  .branch { margin-left: 6px; padding-left: 18px; }
+  .branch > .node-title::before { left: -25px; }
+  .sub-branch { padding-left: 14px; }
+}
 
 /* ---------- 글 목록 ---------- */
 .post-list { display: flex; flex-direction: column; gap: 14px; }
