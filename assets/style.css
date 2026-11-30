@@ -86,9 +86,27 @@ img { max-width: 100%; display: block; }
 .nav a:hover { background: var(--surface-2); color: var(--text); }
 .nav a.active { background: var(--accent); color: var(--accent-text); }
 
-@media (max-width: 720px) {
-  .site-header .wrap { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 10px; gap: 8px; }
-  .nav { margin-left: 0; width: 100%; }
+.menu-btn { display: none; }
+
+@media (max-width: 760px) {
+  .site-header .wrap { height: 58px; position: relative; }
+  .logo { font-size: 17px; }
+  .menu-btn {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    margin-left: auto; width: 44px; height: 44px; padding: 0 11px; border: 0; border-radius: 12px;
+    background: transparent; cursor: pointer;
+  }
+  .menu-btn span { display: block; height: 2px; border-radius: 2px; background: var(--text); transition: transform .25s, opacity .2s; }
+  .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2) { opacity: 0; }
+  .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav {
+    display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0;
+    flex-direction: column; gap: 4px; margin: 0; padding: 10px 16px 16px;
+    background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 13px 16px; font-size: 16px; border-radius: 12px; }
 }
 
 /* ---------- 공통 ---------- */
@@ -249,7 +267,9 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 }
 
 /* ---------- 광고 자리 ---------- */
-.ad-slot { margin: 32px 0; min-height: 90px; }
+.ad-slot { margin: 32px 0; }
+.ad-slot:empty { display: none; }
+ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 .ad-slot.placeholder {
   display: grid; place-items: center; border: 1px dashed var(--line); border-radius: var(--radius-sm);
   color: var(--text-2); font-size: 12px; letter-spacing: .08em;
@@ -290,6 +310,34 @@ textarea.input { min-height: 360px; resize: vertical; line-height: 1.6; font-fam
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .site-footer a:hover { color: var(--text); }
 .footer-links { display: flex; gap: 16px; }
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .wrap { padding: 0 16px; }
+  .section { padding: 36px 0; }
+  .section-title { font-size: 20px; margin-bottom: 16px; }
+  .hero { padding: 44px 0 16px; }
+  .hero p { font-size: 16px; }
+  .hero .btn { width: 100%; }
+  .card { padding: 22px; }
+  .grid { gap: 12px; }
+  .page-head { padding: 36px 0 4px; }
+  .post-item { padding: 18px 18px; }
+  .post-item h3 { font-size: 17px; }
+  .article-head { padding: 36px 0 18px; margin-bottom: 24px; }
+  .prose { font-size: 16px; line-height: 1.8; }
+  .prose h2 { font-size: 21px; margin-top: 36px; }
+  .prose h3 { font-size: 18px; }
+  .prose th, .prose td { padding: 7px 9px; white-space: nowrap; }
+  .ad-slot { margin: 24px 0; }
+  .form-box { margin: 32px auto; padding: 26px 20px; }
+  .admin-grid { padding-top: 16px; gap: 16px; }
+  .admin-list { max-height: 240px; }
+  textarea.input { min-height: 280px; }
+  .site-footer .wrap { flex-direction: column; }
+  .input { font-size: 16px; } /* iOS 확대 방지 */
+}
 
 .skeleton { background: var(--surface-2); border-radius: var(--radius-sm); height: 96px; animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .5; } }

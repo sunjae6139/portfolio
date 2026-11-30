@@ -31,9 +31,21 @@
       <header class="site-header">
         <div class="wrap">
           <a class="logo" href="index.html"><img src="favicon.svg" alt="" width="28" height="28">${esc(S.name)} <span>공식사이트</span></a>
-          <nav class="nav">${links.join("")}</nav>
+          <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="nav" id="site-nav">${links.join("")}</nav>
         </div>
       </header>`;
+    const btn = el.querySelector(".menu-btn");
+    const nav = el.querySelector(".nav");
+    btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      btn.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    });
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) { nav.classList.remove("open"); btn.classList.remove("open"); } });
     sb.auth.getSession().then(({ data }) => {
       const a = document.getElementById("auth-link");
       if (a && data.session) { a.textContent = "글 관리"; a.href = "admin.html"; }
