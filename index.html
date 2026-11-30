@@ -86,14 +86,10 @@
         </div>
       </div>
       <div class="branch">
-        <h3 class="node-title">워드프레스 블로그 <span class="count">${D.wordpress.ads.length + D.wordpress.noAds.length}</span></h3>
+        <h3 class="node-title">워드프레스 블로그 <span class="count">${D.wordpress.ads.length}</span></h3>
         <div class="sub-branch">
           <div class="sub-title">광고 워드프레스 <span class="count">${D.wordpress.ads.length}</span></div>
           <div class="site-grid">${D.wordpress.ads.map(s => siteLink(s, "🌐")).join("")}</div>
-        </div>
-        <div class="sub-branch">
-          <div class="sub-title">비 광고 워드프레스 <span class="count">${D.wordpress.noAds.length}</span></div>
-          <div class="site-grid">${D.wordpress.noAds.map(s => siteLink(s, "🌐")).join("")}</div>
         </div>
       </div>`;
 

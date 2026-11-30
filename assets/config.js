@@ -34,18 +34,6 @@ window.SITE = {
         { name: "건강 인사이트", url: "https://health.2001ybrand.com", icon: "🩺", desc: "의약품 복용법, 질환·증상, 치과, 건강식품" },
         { name: "비즈 인사이트", url: "https://business.2001ybrand.com", icon: "📈", desc: "창업, 마케팅, 경제·산업, 엔터 트렌드" },
       ],
-      noAds: [
-        { name: "반려견 산책 가이드", url: "https://102030.kr", icon: "🐕", desc: "걷기 습관, 계절별 산책, 기본 훈련" },
-        { name: "분리배출 가이드", url: "https://20002.kr", icon: "♻️", desc: "품목별 분리배출, 대형폐기물 처리" },
-        { name: "3D 프린터 가이드", url: "https://2y16.co.kr", icon: "🖨️", desc: "설치, 베드·첫 레이어, 출력 문제 해결" },
-        { name: "옷 관리 가이드", url: "https://jayeongroup.com", icon: "👕", desc: "세탁 위생, 건조·다림질, 계절옷 보관" },
-        { name: "손글씨 연습 가이드", url: "https://jayeonnews.com", icon: "✍️", desc: "글씨 진단, 글자 균형, 연습 계획" },
-        { name: "기계식 키보드 가이드", url: "https://roadmindmap.com", icon: "⌨️", desc: "배열·연결 방식, 소음, 구매와 AS" },
-        { name: "가정 비상용품 가이드", url: "https://story01.co.kr", icon: "🧯", desc: "가족 구성별 비상용품, 단수·정전 대비" },
-        { name: "재봉틀 가이드", url: "https://youthhub.co.kr", icon: "🧵", desc: "부속, 고장 점검, 기본 소품 만들기" },
-        { name: "가죽공예 가이드", url: "https://youthline.co.kr", icon: "👜", desc: "가죽 고르기, 키트 비교, 공정별 문제 해결" },
-        { name: "가구 배치 가이드", url: "https://youthlive.co.kr", icon: "🛋️", desc: "가구 반입 동선, 배치 간격, 체크리스트" },
-      ],
     },
   },
 
