@@ -81,11 +81,7 @@
     document.querySelectorAll(".ad-slot").forEach((slot) => {
       if (slot.dataset.done) return;
       slot.dataset.done = "1";
-      if (!S.adsenseClient) {
-        slot.classList.add("placeholder");
-        slot.textContent = "ADVERTISEMENT";
-        return;
-      }
+      if (!S.adsenseClient) { slot.remove(); return; } // 광고 끔
       if (!S.adsenseSlot) { slot.remove(); return; } // 자동 광고만 사용
       slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(S.adsenseClient)}"
         data-ad-slot="${esc(S.adsenseSlot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;

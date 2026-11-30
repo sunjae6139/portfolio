@@ -9,9 +9,10 @@ window.SITE = {
   supabaseUrl: "https://nghgwlfuxxqrqygcingz.supabase.co",
   supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5naGd3bGZ1eHhxcnF5Z2Npbmd6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA0MTA2OTksImV4cCI6MjA4NTk4NjY5OX0.vrDnlhFjkGly9uvZcYYzxCcG0NHN1Zyr2Zthin9yB7c",
 
-  // 구글 애드센스 — 승인받으면 "ca-pub-..." 값을 넣으세요. 비어 있으면 광고 자리만 표시됩니다.
-  adsenseClient: "ca-pub-3738597792586528",
-  adsenseSlot: "8820139115",
+  // 구글 애드센스 — 비어 있으면 광고를 전혀 띄우지 않습니다.
+  // 2001ybrand.com 에는 광고를 띄우지 않음 (사용자 요청). 다시 켜려면 ca-pub-3738597792586528 / 8820139115
+  adsenseClient: "",
+  adsenseSlot: "",
 
   // 운영 중인 외부 사이트 (홈 화면 "전체 사이트"에 표시)
   directory: {
